@@ -1,0 +1,15 @@
+{
+  "title": "Tiny Checkers Engine",
+  "competition": "tiny-checkers-01-run-20261201",
+  "deadline": "2026-12-08T04:00:00.000Z",
+  "description": "Build the strongest checkers engine in 4 KB of Python",
+  "size_limit": 4096,
+  "language": "Python 3",
+  "entrypoint": "engine.py",
+  "requirements": [
+    "Minimax with alpha-beta pruning",
+    "Legal checkers moves only",
+    "Source code under 4096 bytes",
+    "No external imports (built-in only)"
+  ]
+}
