@@ -58,7 +58,7 @@ def V(b):
   if x in"bB":s+=v+(r if x=="b"else 0)
   else:s-=v+(9-r if x=="w"else 0)
  return s
-NE=[0];CP=60000;SN=set();CK=[360000];GL=[24]
+NE=[0];CP=60000;SN=set()
 def M(b,s,dp,a,bt):
  NE[0]+=1
  mv=L(b,s)
@@ -76,9 +76,8 @@ def C(b,s):
  mv=L(b,s)
  if not mv:return None
  if len(mv)==1:return mv[0]
- t=CK[0]<14000*GL[0]
- dp=4 if t else 6
- if sum(1 for x in b if x!=".")<=14:dp=6 if t else 10
+ dp=6
+ if sum(1 for x in b if x!=".")<=14:dp=10
  NE[0]=0
  bs,bm=-1000000,mv[0]
  mv.sort(key=lambda m:-len(m))
@@ -94,14 +93,13 @@ def g():
  while 1:
   r=P("/game",{})
   if r.get("status")=="done":return
-  gm=r["game"];SN.clear();CK[0]=r.get("clock_left_ms",300000);GL[0]=max(1,r.get("games",24)-gm+1)
+  gm=r["game"];SN.clear()
   t=r["position"].split();b=list(t[0]);s=t[1];SN.add((t[0],s))
   while r.get("status")=="your_move":
    m=C(b,s)
    if m is None:
     P("/resign",{"game":gm});break
    r=P("/move",{"game":gm,"move":"".join(N[i]for i in m)})
-   CK[0]=r.get("clock_left_ms",CK[0])
    if r.get("status")=="your_move":
     t=r["position"].split();b=list(t[0]);s=t[1];SN.add((t[0],s))
 g()
