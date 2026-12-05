@@ -53,10 +53,15 @@ def V(b):
  for i in range(32):
   x=b[i]
   if x==".":continue
-  v=130 if x in"BW"else 100
   f,r=S[i]
-  if x in"bB":s+=v+(r if x=="b"else 0)
-  else:s-=v+(9-r if x=="w"else 0)
+  if x in"bB":
+   s+=100
+   if x=="B":s+=30
+   else:s+=(r-1)
+  else:
+   s-=100
+   if x=="W":s-=30
+   else:s-=(8-r)
  return s
 NE=[0];CP=60000;SN=set()
 def M(b,s,dp,a,bt):
